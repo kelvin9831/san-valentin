@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para ti, desde mi corazón</title>
+  <meta name="description" content="Página romántica con diseño orgánico premium para pedir San Valentín y celebrar aniversario." />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f7f4ef;     /* marfil cálido */
+      --ink: #2e2723;    /* tinta café */
+      --rose: #ffb7c5;   /* rosa pétalo */
+      --blush: #ffd7c2;  /* durazno */
+      --sage: #d7e9d3;   /* verde salvia */
+      --gold: #d9b382;   /* dorado suave */
+      --shadow: rgba(0,0,0,.10);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow-x:hidden; line-height:1.55;
+    }
+
+    /* Fondo acuarela premium */
+    .bg{ position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(at 20% 20%, rgba(255,182,193,.34), transparent 60%),
+        radial-gradient(at 82% 12%, rgba(255,215,179,.36), transparent 65%),
+        radial-gradient(at 50% 80%, rgba(214,236,208,.32), transparent 60%),
+        var(--bg);
+      filter: blur(0.5px);
+    }
+
+    .wrap{ max-width:900px; margin:auto; padding:8vh 18px 16vh; }
+
+    .card{ background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:36px; padding: clamp(24px,5vw,54px);
+      box-shadow: 0 18px 48px var(--shadow); position:relative; overflow:hidden; }
+
+    /* Brillo dorado en el título */
+    .glow{ position:absolute; inset:-20% -10%; pointer-events:none; opacity:.08; background:
+      radial-gradient(60% 40% at 30% 20%, #e0caa0 20%, transparent 60%),
+      radial-gradient(50% 60% at 70% 70%, #f1e3c5 15%, transparent 60%);
+    }
+
+    h1{ font-family:'Dancing Script', cursive; font-size: clamp(48px,8vw,96px); margin:0 0 8px; line-height:1.02;
+      background: linear-gradient(92deg, #332721, #a07b55 35%, #f1e0bd 48%, #a07b55 62%, #332721 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 4.5s ease-in-out infinite; }
+    @keyframes shimmer{ 0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; } }
+
+    .subtitle{ font-family:'Fraunces', serif; font-size: clamp(18px,2.6vw,22px); opacity:.9; margin:0 0 18px; }
+
+    .love-note{ background:#fff6f8; border-left:6px solid var(--rose); padding:18px 22px; border-radius:14px; font-style:italic; color:#4c433f; margin:0 0 22px; }
+
+    p.main{ font-size:18px; color:#4a423e; margin:0 0 26px; }
+
+    .cta{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .btn{ border:none; border-radius:999px; padding:14px 24px; font-weight:800; font-size:18px; cursor:pointer; transition:transform .15s; }
+    .btn:hover{ transform: translateY(-1px) scale(1.02); }
+    .yes{ background:var(--ink); color:#fff; }
+    .no{ background:#fff; color:var(--ink); border:1px solid rgba(0,0,0,.14); }
+    .yt{ background:var(--ink); color:#fff; }
+
+    .sig{ margin-top:16px; color:#6f655d; font-weight:600; font-family:'Fraunces', serif; }
+
+    /* Sección Aniversario */
+    .anniv{ margin-top:32px; background:#fff9fb; border:1px solid rgba(0,0,0,.06); border-radius:24px; padding:24px; }
+    .anniv h2{ margin:0 0 10px; font-family:'Fraunces', serif; font-size:28px; color:#7d4a5c; }
+    .timeline{ margin-top:12px; display:grid; gap:12px; }
+    .chip{ display:flex; gap:10px; padding:12px; background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:16px; }
+    .dot{ width:12px; height:12px; border-radius:50%; margin-top:6px; background:var(--rose); }
+
+    /* Carta desplegable */
+    details.letter{ margin-top:24px; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:18px; }
+    details.letter > summary{ cursor:pointer; list-style:none; padding:14px 18px; font-weight:800; border-radius:18px; }
+    details.letter[open] > summary{ border-bottom:1px dashed rgba(0,0,0,.12); }
+    .letter-content{ padding:18px; color:#463f3b; font-size:18px; line-height:1.7; }
+
+    /* Pétalos cayendo */
+    .petals{ position:fixed; inset:0; pointer-events:none; z-index:9; overflow:hidden; }
+    .petal{ position:absolute; width:14px; height:18px; background: radial-gradient(circle at 30% 30%, #fff, transparent 60%), var(--rose); opacity:.85; border-radius:60% 60% 60% 60% / 80% 80% 40% 40%; filter: blur(.2px); will-change: transform; }
+    @keyframes fall{ to{ transform: translate3d(var(--x), 110vh, 0) rotate(var(--r)); opacity: .95; } }
+
+    /* Corazones/confeti */
+    .hearts{ position:fixed; inset:0; pointer-events:none; z-index:10; }
+    .heart{ position:absolute; width:20px; height:20px; }
+
+    /* Modo responsive */
+    @media (max-width:540px){
+      .cta{ justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Carta de San Valentín">
+      <div class="glow" aria-hidden="true"></div>
+
+      <h1 id="title">¿Quieres ser mi San Valentín?</h1>
+      <p class="subtitle" id="subtitle">Porque contigo, incluso los días normales se sienten como destino.</p>
+
+      <div class="love-note" id="loveNote">
+        Hoy ( <span id="hoy"></span> ) lees esto antes del 14… porque cuando algo es real, no espera fechas: simplemente sucede. Y tú, amor, eres lo mejor que me ha sucedido.
+      </div>
+
+      <p class="main" id="mainText">
+        No quiero invitarte a un lugar lleno de detalles hechos a mano… quiero invitarte a algo más grande: <strong>a seguir construyendo una vida juntos</strong>, con tu risa que calma, tu forma de mirar que abraza y esa manera tan tuya de convertir cualquier día en hogar. Porque en estos <span id="anios">3</span> años contigo entendí que el amor no es ruido, es ritmo. No es prisa, es presencia. No es un plan… eres tú.
+      </p>
+
+      <div class="cta">
+        <button class="btn yes" id="yesBtn" aria-label="Decir que sí">Sí, mi amor ✨</button>
+        <button class="btn no" id="noBtn" aria-label="Decir que no">Mmm… no</button>
+        <a class="btn yt" id="ytBtn" href="https://www.youtube.com/watch?v=NdKhS4MMCEo" target="_blank" rel="noopener noreferrer" aria-label="Abrir Somos Novios en YouTube">▶️ “Somos Novios”</a>
+      </div>
+
+      <p class="sig" id="signature">Con todo mi amor, Kelvin</p>
+
+      <section class="anniv" id="anniv">
+        <h2>Nuestros <span id="anios2">3</span> años</h2>
+        <p>
+          A tu lado aprendí que el amor también es paciencia, cuidado y ternura. Que la paz no es silencio, es sentir que el mundo encaja cuando te abrazo.
+        </p>
+        <div class="timeline">
+          <div class="chip"><span class="dot"></span><div><strong>Año 1:</strong> El inicio que parecía casual, pero que hoy sé que era destino disfrazado.</div></div>
+          <div class="chip"><span class="dot" style="background:var(--blush);"></span><div><strong>Año 2:</strong> Aprendimos a sostenernos incluso en los días grises.</div></div>
+          <div class="chip"><span class="dot" style="background:var(--sage);"></span><div><strong>Año 3:</strong> Todo comenzó a sentirse como hogar… porque tú estabas ahí.</div></div>
+        </div>
+        <p style="margin-top:12px; font-weight:600; color:#7d4a5c;">Y hoy, mientras lees esto, el futuro también sonríe contigo.</p>
+      </section>
+
+      <details class="letter" id="carta">
+        <summary>💌 Abrir mi carta para ti</summary>
+        <div class="letter-content" id="cartaTexto">
+          A veces me pregunto en qué momento te volviste mi casa. Tal vez fue en una risa que nos quebró la vergüenza; tal vez en un abrazo que calmó un día difícil; tal vez en esa mirada que dice “aquí estoy”.<br><br>
+          Lo cierto es que, desde entonces, mis planes tienen tu nombre: los domingos, las metas, los viajes, los silencios. Quiero seguir eligiéndote con la misma calma con la que amanece, con la certeza que solo da lo verdadero. Y si me preguntas por qué hoy… es porque te amo hoy, y también quiero amarte mañana.<br><br>
+          ¿Quieres seguir caminando conmigo?
+        </div>
+      </details>
+
+    </section>
+  </main>
+
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <script>
+    // ---- Utilidades ----
+    const qs = (s)=>document.querySelector(s);
+    const qsa = (s)=>document.querySelectorAll(s);
+
+    // Fecha de hoy formateada
+    const hoyEl = qs('#hoy');
+    try{
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('es-ES', { weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+      hoyEl.textContent = fmt.format(now);
+    }catch(e){ hoyEl.textContent = 'hoy'; }
+
+    // Personalización por parámetros: ?para=Nombre&de=Kelvin&mensaje=...&tema=rose|sage|minimal&anios=3
+    const params = new URLSearchParams(location.search);
+    const para = params.get('para');
+    const de = params.get('de') || 'Kelvin';
+    const mensaje = params.get('mensaje');
+    const tema = params.get('tema');
+    const anios = parseInt(params.get('anios')||'3',10);
+
+    if (para) qs('#title').textContent = `${para}, ¿quieres ser mi San Valentín?`;
+    if (mensaje) qs('#subtitle').textContent = mensaje;
+    qs('#signature').textContent = `Con todo mi amor, ${de}`;
+    if (!isNaN(anios) && anios>0){
+      qs('#anios').textContent = anios;
+      qs('#anios2').textContent = anios;
+      // Ajustar timeline si no es 3
+      if (anios !== 3){
+        const tl = qs('.timeline');
+        tl.innerHTML = '';
+        for (let i=1;i<=anios;i++){
+          const dot = i%3===1? 'var(--rose)' : (i%3===2? 'var(--blush)' : 'var(--sage)');
+          const div = document.createElement('div');
+          div.className='chip';
+          div.innerHTML = `<span class="dot" style="background:${dot}"></span><div><strong>Año ${i}:</strong> Nuestro amor siguió creciendo, aprendiendo y eligiéndose.</div>`;
+          tl.appendChild(div);
+        }
+      }
+    }
+
+    // Temas
+    if (tema === 'sage'){
+      document.documentElement.style.setProperty('--rose', '#c7eed2');
+      document.documentElement.style.setProperty('--blush', '#f5e6ba');
+      document.documentElement.style.setProperty('--sage', '#bfe3c1');
+    } else if (tema === 'minimal'){
+      document.documentElement.style.setProperty('--bg', '#fbfaf8');
+      document.documentElement.style.setProperty('--rose', '#e8e8e8');
+      document.documentElement.style.setProperty('--blush', '#efefef');
+      document.documentElement.style.setProperty('--sage', '#e8f0ea');
+      document.documentElement.style.setProperty('--ink', '#231f1c');
+    }
+
+    // Botón NO: movimiento suave
+    const noBtn = qs('#noBtn');
+    noBtn.addEventListener('mouseover', () => moveNo());
+    noBtn.addEventListener('touchstart', () => moveNo(), {passive:true});
+
+    function moveNo(){
+      const b = noBtn.getBoundingClientRect();
+      const nx = Math.random() * (innerWidth - b.width - 20) + 10;
+      const ny = Math.random() * (innerHeight - b.height - 20) + 10;
+      noBtn.style.position='fixed';
+      noBtn.style.left = nx + 'px';
+      noBtn.style.top = ny + 'px';
+    }
+
+    // Sí: confeti de corazones + botón WhatsApp
+    const yesBtn = qs('#yesBtn');
+    const hearts = qs('#hearts');
+    yesBtn.addEventListener('click', () => {
+      burstHearts();
+      qs('#subtitle').textContent = 'Gracias por decir que sí. 💛';
+      te amo. 💛`);
+        wa.href = `https://wa.me/?text=${txt}`;
+        wa.target = '_blank'; wa.rel='noopener noreferrer';
+        wa.textContent = 'Avisarte por WhatsApp';
+        qs('.cta').appendChild(wa);
+      }
+      if (navigator.vibrate) navigator.vibrate([80,40,80]);
+    });
+
+    function burstHearts(){
+      for (let i=0;i<80;i++){
+        const h = document.createElement('div');
+        h.className='heart';
+        const colors=['var(--rose)','var(--blush)','var(--sage)'];
+        const c=colors[i%3];
+        h.innerHTML = `<svg width='22' height='22' viewBox='0 0 24 24' fill='${c}' xmlns='http://www.w3.org/2000/svg'><path d='M12 21s-6.7-4.7-9.6-7.6C.8 11.8.8 8.2 2.4 6.6c1.6-1.6 5.1-1.6 6.7 0L12 9.5l2.9-2.9c1.6-1.6 5.1-1.6 6.7 0c1.6 1.6 1.6 5.1 0 6.7c-2.9 2.9-9.6 7.6-9.6 7.6z'/></svg>`;
+        h.style.left = Math.random()*innerWidth + 'px';
+        h.style.top  = Math.random()*innerHeight*0.5 + innerHeight*0.2 + 'px';
+        hearts.appendChild(h);
+        animateHeart(h);
+      }
+    }
+
+    function animateHeart(el){
+      const angle = (Math.random()*2-1) * Math.PI;
+      const velocity = 2 + Math.random()*3;
+      const rot = (Math.random()*2-1) * 120;
+      const duration = 2400 + Math.random()*1400;
+      const start = performance.now();
+
+      (function frame(t){
+        const p = Math.min(1, (t-start)/duration);
+        const dx = Math.cos(angle)*velocity*60*p;
+        const dy = Math.sin(angle)*velocity*60*p + 0.38*60*p*p;
+        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot*p}deg)`;
+        el.style.opacity = String(1-p);
+        if(p<1) requestAnimationFrame(frame); else el.remove();
+      })(start);
+    }
+
+    // Pétalos: generar al cargar
+    const petalsC = qs('#petals');
+    const PETALS = 28;
+    for (let i=0;i<PETALS;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      const startX = Math.random()*100; // vw
+      const driftX = (Math.random()*40-20) + 'vw';
+      const rot = (Math.random()*360-180) + 'deg';
+      const delay = (Math.random()*6) + 's';
+      const dur = (10 + Math.random()*12) + 's';
+      p.style.left = startX + 'vw';
+      p.style.top  = (-10 - Math.random()*20) + 'vh';
+      p.style.animation = `fall ${dur} linear ${delay} infinite`;
+      p.style.setProperty('--x', driftX);
+      p.style.setProperty('--r', rot);
+      petalsC.appendChild(p);
+    }
+  </script>
+</body>
+</html>
